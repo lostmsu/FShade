@@ -1,8 +1,11 @@
-﻿module InputLayouts
+﻿
+module InputLayouts
 
 open Aardvark.Base
 open FShade
+#if GLSL
 open FShade.GLSL
+#endif
 
 module Shaders = 
     type Vertex =
@@ -75,6 +78,7 @@ let run() =
     let layout = EffectInputLayout.ofModules [module1; module2]
 
     // now apply that shared layout to both modules and compile them
+    #if GLSL
     let glsl1 = module1 |> EffectInputLayout.apply layout |> ModuleCompiler.compileGLSL410
     let glsl2 = module2 |> EffectInputLayout.apply layout |> ModuleCompiler.compileGLSL410
 
@@ -88,5 +92,6 @@ let run() =
     printfn "// SHADER 2"
     printfn "// ============================================================================"
     printfn "%s" glsl2.code
+    #endif
 
     ()

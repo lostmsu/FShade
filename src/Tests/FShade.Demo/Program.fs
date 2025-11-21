@@ -5,7 +5,6 @@ open Aardvark.Base
 open Aardvark.Base.Monads.State
 open FShade
 open FShade.Imperative
-open FShade.Tests
 open System.Reflection
 open System.Threading
 open Microsoft.FSharp.Quotations
@@ -87,7 +86,7 @@ module Shader =
         }
 
 
-
+#if GLSL
 let compileEffect (e : list<Effect>) =
     let e = Effect.compose e
     
@@ -109,7 +108,7 @@ let compileEffect (e : list<Effect>) =
     
     
     glsl
-
+#endif
 
 type Vertex = { [<Position>] pos : V4f }
 
@@ -238,6 +237,7 @@ let fraggy (v : Vertex) =
 //        }
 //    }
 
+#if GLSL
 module SpirVPrint =
     open GLSLang.SpirV
 
@@ -367,7 +367,7 @@ module SpirVPrint =
                 line ConsoleColor.White ""
 
         ()
-
+#endif
 
 [<AutoOpen>]
 module RaytracingTest =
@@ -514,7 +514,7 @@ let main args =
             miss missShader
             callable callableShader
         }
-
+    #if GLSL
     let glsl =
         effect
         |> RaytracingEffect.toModule
@@ -547,6 +547,7 @@ let main args =
 
     for KeyValue(slot, shader) in effect.Shaders do
         compile slot shader
+    #endif
 
     0
 

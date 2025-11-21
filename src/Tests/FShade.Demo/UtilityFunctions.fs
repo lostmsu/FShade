@@ -156,6 +156,7 @@ module UtiliyFunctions =
 
         }
 
+    #if GLSL
     let print (add : list<string * System.Type>) (effect : Effect) =
         match effect.LastShader with
             | Some shader ->
@@ -207,7 +208,7 @@ module UtiliyFunctions =
 
             | None ->
                 ()
-
+    #endif
 
     let logLines (code : string) =
         let lineCount = String.lineCount code
@@ -239,6 +240,7 @@ module UtiliyFunctions =
             sb.Append(lastLine) |> ignore
             Report.Line("{0}", sb.ToString())
 
+    #if GLSL
     let run() =
         //EffectDebugger.attach()
 
@@ -337,5 +339,5 @@ module UtiliyFunctions =
 
 
         ()
-
+    #endif
 
